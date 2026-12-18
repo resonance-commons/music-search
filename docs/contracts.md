@@ -1,5 +1,7 @@
 # Resonance Commons interoperability contract, initial version 1.0.0
 
+Performance implementation 0.1.1 preserves this contract and SQLite format. Search scans all eligible vectors in bounded batches and retains only the requested top-k scores; stable ID ties and corruption validation remain enforced. See [performance evidence](performance.md).
+
 This is the agreed work packet. Each repository must document and own the subset it consumes; no sibling imports or required adjacent checkouts. Exchange JSON artifacts or invoke installed CLIs, not private Python modules. All JSON rejects NaN/Infinity and duplicate/corrupt relevant values. Unknown optional fields are tolerated. Missing is null, never invented zero. Python >=3.12. All code AGPL-3.0-or-later; model/data licenses separate. All fixtures generated/synthetic, no private library/audio/accounts copied from the experiment.
 
 ## Provider observation

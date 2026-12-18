@@ -3,6 +3,7 @@ import sqlite3
 import subprocess
 import sys
 
+import numpy as np
 import pytest
 
 from music_search import build_index, query
@@ -131,3 +132,60 @@ def test_schema_and_group_boundaries(tmp_path):
     with pytest.raises(ValueError, match="schema_version"):
         build_index({"recordings": [record("a", [1, 0])]}, db)
     build_index([record("a", [1, 0]) | {"schema_version": "1.2.3", "future_field": 42}], db)
+
+
+@pytest.mark.parametrize("top_k", [1, 20, 1024, 3000])
+def test_multibatch_search_matches_full_sort_with_boundary_ties(tmp_path, top_k):
+    rng = np.random.default_rng(123)
+    # Many exact ties, negative similarities, exclusions and availability filters
+    # cross the 1,024-row boundary. A full sort is an independent small oracle.
+    documents = [
+        record(
+            f"synthetic:{i:05d}",
+            [1, 0] if i % 3 else rng.normal(size=2).tolist(),
+            available=None if i % 7 == 0 else i % 5 != 0,
+        )
+        for i in range(2200)
+    ]
+    documents.extend([record("é", [1, 0]), record("音乐", [1, 0])])
+    db = tmp_path / "index.sqlite"
+    build_index(list(reversed(documents)), db)
+    excluded = {document["recording_id"] for document in documents[::11]}
+    expected = []
+    for document in documents:
+        if document["available"] is False or document["recording_id"] in excluded:
+            continue
+        values = np.array(document["embedding"]["values"], dtype=np.float64)
+        values /= np.max(np.abs(values))
+        values /= np.linalg.norm(values)
+        expected.append((float(np.clip(values[0], -1, 1)), document["recording_id"]))
+    expected = sorted(expected, key=lambda item: (-item[0], item[1]))[:top_k]
+    result = query(
+        db,
+        {"space_id": "toy:1", "dimensions": 2, "values": [1, 0]},
+        top_k=top_k,
+        exclude_ids=excluded,
+        include_unknown_availability=True,
+    )
+    assert [item["recording_id"] for item in result["results"]] == [rid for _, rid in expected]
+    assert [item["similarity"] for item in result["results"]] == pytest.approx(
+        [score for score, _ in expected]
+    )
+
+
+def test_low_ranked_corrupt_vector_is_not_hidden_by_top_k(tmp_path):
+    db = tmp_path / "index.sqlite"
+    build_index([record(f"synthetic:{i:05d}", [1, 0]) for i in range(2200)], db)
+    with sqlite3.connect(db) as connection:
+        connection.execute(
+            "UPDATE recordings SET embedding=? WHERE recording_id=?",
+            (np.array([2.0, 0.0], dtype="<f8").tobytes(), "synthetic:02199"),
+        )
+    with pytest.raises(ValueError, match="nonnormalized"):
+        query(db, {"space_id": "toy:1", "dimensions": 2, "values": [1, 0]}, top_k=1)
+
+
+def test_no_eligible_results(tmp_path):
+    db = tmp_path / "index.sqlite"
+    build_index([record("unavailable", [1, 0], available=False)], db)
+    assert query(db, {"space_id": "toy:1", "dimensions": 2, "values": [1, 0]})["results"] == []
