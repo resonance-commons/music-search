@@ -1,6 +1,6 @@
 # Music Search
 
-Local exact cosine search for [Resonance Commons](https://github.com/resonance-commons), independently versioned as `music-search` 0.1.0. It consumes recording JSON, publishes a private SQLite snapshot and returns compatible neighboring recordings. It does not infer user preferences or acquire music.
+Local exact cosine search for [Resonance Commons](https://github.com/resonance-commons), independently versioned as `music-search` 0.1.1. It consumes recording JSON, publishes a private SQLite snapshot and returns compatible neighboring recordings. It does not infer user preferences or acquire music.
 
 ```sh
 uv sync --locked --dev
@@ -20,7 +20,7 @@ neighbors = query("private/index.sqlite", embedding, top_k=20, exclude_ids={"rec
 
 `recordings` is an array or a `{"recordings": [...]}` envelope. The [versioned contracts](docs/contracts.md) define recording and embedding shapes. A build accepts exactly one `space_id` and dimension; it counts and skips records whose embedding is null, and rejects invalid, zero, nonfinite or incompatible vectors. Identical duplicate IDs collapse; conflicting duplicates fail. Namespace semantics must include weights, preprocessing and aggregation, not merely dimension. The caller owns that truthful namespace declaration.
 
-Normalization is explicit L2 in float64. Search uses bounded 1,024-row numerical batches and stable `recording_id` tie ordering. Returned `similarity` is cosine, not a probability. Results contain the original recording document, while normalized vectors are stored separately. Only `available: true` is returned by default; `--include-unknown-availability` / `include_unknown_availability=True` explicitly includes null availability. False remains excluded. `--exclude-id` can be repeated.
+Normalization is explicit L2 in float64. Search uses bounded 1,024-row numerical batches and a streaming top-k heap instead of collecting and sorting every score. Query working memory is O(1024 × dimensions + top_k), excluding SQLite buffers, exclusions and returned documents; all eligible vectors are still scanned and validated. Stable `recording_id` ordering resolves ties. Returned `similarity` is cosine, not a probability. Results contain the original recording document, while normalized vectors are stored separately. Only `available: true` is returned by default; `--include-unknown-availability` / `include_unknown_availability=True` explicitly includes null availability. False remains excluded. `--exclude-id` can be repeated.
 
 Index publication is atomic and refuses an existing path unless `--replace` / `replace=True` is explicit. SQLite snapshots have a component application ID and schema version, and queries open them read-only. Keep indexes private and rebuild them for a new embedding space. They are immutable snapshots, not a concurrent-write database. Query `--output FILE` writes finite JSON atomically, refuses existing files and symlinks, and supports explicit `--force` for ordinary files. Errors exit 2 on stderr; stdout contains JSON.
 
@@ -31,3 +31,5 @@ Code is **AGPL-3.0-or-later**; synthetic examples are CC0-1.0. No model weights 
 Input envelopes/records require an explicit compatible `schema_version` (major 1); additive minor versions and unknown optional fields are tolerated. Malformed or future-major data is rejected before use.
 
 See [initial verification evidence](docs/validation.md) for the exact local checks and their limits.
+
+Version 0.1.1 preserves the exact-search policy, public API and SQLite format. Existing indexes remain usable. See [performance measurements and reproduction](docs/performance.md) for the before/after synthetic benchmark and the remaining linear-scan limit.

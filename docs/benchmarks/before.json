@@ -1,0 +1,57 @@
+{
+  "benchmark_schema_version": "1.0.0",
+  "package_version": "0.1.0",
+  "synthetic": true,
+  "seed": 20261218,
+  "dimensions": 12,
+  "top_k": 20,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "sqlite": "3.53.1",
+    "platform": "Darwin",
+    "machine": "arm64",
+    "cpu_count": 18,
+    "thread_limits": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "measurement": "One warmup; sequential warm-cache queries, build excluded. Traced peak is a separate untimed query, excluding inputs and index construction; it is not total process RSS or a concurrent-load benchmark.",
+  "cases": [
+    {
+      "recordings": 10000,
+      "samples_seconds": [
+        0.012013667030259967,
+        0.010201666969805956,
+        0.010073416866362095,
+        0.01023445907048881,
+        0.010701750172302127,
+        0.01027029100805521,
+        0.0103407078422606
+      ],
+      "median_seconds": 0.01027029100805521,
+      "sample_p95_seconds": 0.011620091972872613,
+      "query_traced_peak_bytes": 2751537,
+      "result_ids_sha256": "da2e4ef5cf5b4ccad8fb087168ed7d4b2ad483d0743e3d4630ad240972363354"
+    },
+    {
+      "recordings": 100000,
+      "samples_seconds": [
+        0.10372670809738338,
+        0.10471595893613994,
+        0.11570154083892703,
+        0.1131928339600563,
+        0.1094049159437418,
+        0.10936941695399582,
+        0.11061679199337959
+      ],
+      "median_seconds": 0.1094049159437418,
+      "sample_p95_seconds": 0.11494892877526582,
+      "query_traced_peak_bytes": 25377938,
+      "result_ids_sha256": "661bbf48c5c7f4931d44179e613aae23f5559c9a73e84ff3dad280316bc537e4"
+    }
+  ]
+}

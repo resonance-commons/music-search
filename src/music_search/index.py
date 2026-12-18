@@ -1,5 +1,6 @@
 """Persistent exact cosine retrieval with one explicit embedding namespace."""
 
+import heapq
 import json
 import os
 import sqlite3
@@ -12,6 +13,26 @@ import numpy as np
 from ._common import identifier, loads, recordings, vector
 
 APPLICATION_ID = 0x52434D53
+
+
+def _scores(cursor, needle, dimensions, excluded):
+    """Scan and validate all eligible vectors without retaining catalogue scores."""
+    while chunk := cursor.fetchmany(1024):
+        eligible = [(rid, blob) for rid, blob in chunk if rid not in excluded]
+        if not eligible:
+            continue
+        values = []
+        for _, blob in eligible:
+            if len(blob) != dimensions * 8:
+                raise ValueError("Index contains a damaged embedding")
+            values.append(np.frombuffer(blob, dtype="<f8"))
+        matrix = np.stack(values)
+        norms = np.linalg.norm(matrix, axis=1)
+        if not np.isfinite(matrix).all() or not np.allclose(norms, 1, atol=1e-8):
+            raise ValueError("Index contains nonfinite or nonnormalized embeddings")
+        similarity = np.clip(matrix @ needle, -1, 1)
+        for (rid, _), score in zip(eligible, similarity, strict=True):
+            yield float(score), rid
 
 
 def build_index(records, database, *, replace=False):
@@ -111,23 +132,11 @@ def query(
         cursor = connection.execute(
             f"SELECT recording_id,embedding FROM recordings WHERE {condition} ORDER BY recording_id"
         )
-        scores = []
-        while chunk := cursor.fetchmany(1024):
-            eligible = [(rid, blob) for rid, blob in chunk if rid not in excluded]
-            if not eligible:
-                continue
-            values = []
-            for _, blob in eligible:
-                if len(blob) != dimensions * 8:
-                    raise ValueError("Index contains a damaged embedding")
-                values.append(np.frombuffer(blob, dtype="<f8"))
-            matrix = np.stack(values)
-            norms = np.linalg.norm(matrix, axis=1)
-            if not np.isfinite(matrix).all() or not np.allclose(norms, 1, atol=1e-8):
-                raise ValueError("Index contains nonfinite or nonnormalized embeddings")
-            similarity = np.clip(matrix @ needle, -1, 1)
-            scores.extend((float(score), rid) for (rid, _), score in zip(eligible, similarity))
-        best = sorted(scores, key=lambda item: (-item[0], item[1]))[:top_k]
+        best = heapq.nsmallest(
+            top_k,
+            _scores(cursor, needle, dimensions, excluded),
+            key=lambda item: (-item[0], item[1]),
+        )
         results = []
         for score, rid in best:
             document = connection.execute(
