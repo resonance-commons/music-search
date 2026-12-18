@@ -1,6 +1,6 @@
 # Governance
 
-Resonance Commons builds independently usable, open-source components for music discovery and recommendation. This repository owns audio analysis and its versioned result contract. Repository decisions should keep that responsibility clear and permit each component to evolve independently.
+Resonance Commons builds independently usable, open-source components for music discovery and recommendation. This repository owns version-aware audio-vector similarity search, with its documented versioned public contract. Repository decisions should keep that responsibility clear and permit each component to evolve independently.
 
 ## Roles and decisions
 
@@ -24,4 +24,4 @@ Follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Report vulnerabilities privatel
 
 ## License direction
 
-This repository's code is AGPL-3.0-or-later, consistent with the present Essentia dependency. Different components may have their own compatible open-source licenses; verify interoperability rather than assuming a single license covers everything. The current optional non-commercial weights do not satisfy the goal of fully open-source models. Track any replacement with explicit provenance, licensing and evaluation evidence.
+This repository's code is AGPL-3.0-or-later, the chosen project code license. Different components may have their own compatible open-source licenses; verify interoperability rather than assuming a single license covers everything. The optional non-commercial MTG weights in audio-analysis do not satisfy the goal of fully open-source models. Track any replacement with explicit provenance, licensing and evaluation evidence.

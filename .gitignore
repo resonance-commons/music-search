@@ -20,3 +20,9 @@ demo-output/
 
 # Explicitly redistributable synthetic fixture; personal JSONL remains excluded.
 !examples/events.jsonl
+*.db
+*.pb
+*.onnx
+*.pt
+*.pth
+*.h5
