@@ -1,0 +1,4 @@
+{"schema_version": "1.0.0", "recording_id": "rec:synthetic-a", "event": "like", "occurred_at": "2026-01-01T12:00:00Z", "context": null}
+{"schema_version": "1.0.0", "recording_id": "rec:synthetic-b", "event": "like", "occurred_at": "2026-01-02T12:00:00Z", "context": null}
+{"schema_version": "1.0.0", "recording_id": "rec:synthetic-e", "event": "dislike", "occurred_at": "2026-01-03T12:00:00Z", "context": null}
+{"schema_version": "1.0.0", "recording_id": "rec:synthetic-d", "event": "not_now", "occurred_at": "2026-01-03T13:00:00Z", "context": null}

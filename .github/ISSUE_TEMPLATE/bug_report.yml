@@ -1,0 +1,16 @@
+name: Bug report
+description: Report reproducible behavior
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction, version and environment
+      description: Use synthetic examples. Do not include private data or credentials.
+    validations:
+      required: true

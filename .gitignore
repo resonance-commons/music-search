@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+build/
+dist/
+*.sqlite*
+.env
+.env.*
+!.env.example
+private/
+artifacts/
+*.wav
+*.flac
+*.mp3
+*.jsonl
+*.jsonl.lock
+demo-output/
+
+# Explicitly redistributable synthetic fixture; personal JSONL remains excluded.
+!examples/events.jsonl

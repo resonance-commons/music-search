@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "space_id": "synthetic:v1",
+  "dimensions": 3,
+  "as_of": "2026-01-04T00:00:00Z",
+  "positive_centroids": [
+    {
+      "values": [
+        1,
+        0,
+        0
+      ],
+      "weight": 0.5
+    },
+    {
+      "values": [
+        0,
+        1,
+        0
+      ],
+      "weight": 0.5
+    }
+  ],
+  "negative_centroids": [
+    {
+      "values": [
+        0,
+        0,
+        1
+      ],
+      "weight": 1
+    }
+  ],
+  "seen_recording_ids": [
+    "rec:synthetic-a",
+    "rec:synthetic-b",
+    "rec:synthetic-e"
+  ],
+  "seed_recording_ids": [
+    "rec:synthetic-a",
+    "rec:synthetic-b"
+  ],
+  "excluded_recording_ids": [
+    "rec:synthetic-e"
+  ]
+}

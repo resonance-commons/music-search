@@ -1,0 +1,212 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "recording_id": "rec:synthetic-a",
+    "title": "Synthetic A",
+    "artists": [
+      "Synthetic artist A"
+    ],
+    "album": "Synthetic fixtures",
+    "duration_seconds": 180,
+    "available": true,
+    "genres": [],
+    "provider_ids": {},
+    "embedding": {
+      "space_id": "synthetic:v1",
+      "dimensions": 3,
+      "values": [
+        1,
+        0,
+        0
+      ]
+    },
+    "features": {},
+    "analysis_provenance": {
+      "fixture": "generated vectors, not measured audio"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "recording_id": "rec:synthetic-b",
+    "title": "Synthetic B",
+    "artists": [
+      "Synthetic artist B"
+    ],
+    "album": "Synthetic fixtures",
+    "duration_seconds": 180,
+    "available": true,
+    "genres": [],
+    "provider_ids": {},
+    "embedding": {
+      "space_id": "synthetic:v1",
+      "dimensions": 3,
+      "values": [
+        0,
+        1,
+        0
+      ]
+    },
+    "features": {},
+    "analysis_provenance": {
+      "fixture": "generated vectors, not measured audio"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "recording_id": "rec:synthetic-c",
+    "title": "Synthetic C",
+    "artists": [
+      "Synthetic artist C"
+    ],
+    "album": "Synthetic fixtures",
+    "duration_seconds": 180,
+    "available": true,
+    "genres": [],
+    "provider_ids": {},
+    "embedding": {
+      "space_id": "synthetic:v1",
+      "dimensions": 3,
+      "values": [
+        0.98,
+        0.1,
+        0.1
+      ]
+    },
+    "features": {},
+    "analysis_provenance": {
+      "fixture": "generated vectors, not measured audio"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "recording_id": "rec:synthetic-d",
+    "title": "Synthetic D",
+    "artists": [
+      "Synthetic artist D"
+    ],
+    "album": "Synthetic fixtures",
+    "duration_seconds": 180,
+    "available": true,
+    "genres": [],
+    "provider_ids": {},
+    "embedding": {
+      "space_id": "synthetic:v1",
+      "dimensions": 3,
+      "values": [
+        0.1,
+        0.98,
+        0.1
+      ]
+    },
+    "features": {},
+    "analysis_provenance": {
+      "fixture": "generated vectors, not measured audio"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "recording_id": "rec:synthetic-e",
+    "title": "Synthetic E",
+    "artists": [
+      "Synthetic artist E"
+    ],
+    "album": "Synthetic fixtures",
+    "duration_seconds": 180,
+    "available": true,
+    "genres": [],
+    "provider_ids": {},
+    "embedding": {
+      "space_id": "synthetic:v1",
+      "dimensions": 3,
+      "values": [
+        0,
+        0,
+        1
+      ]
+    },
+    "features": {},
+    "analysis_provenance": {
+      "fixture": "generated vectors, not measured audio"
+    },
+    "recording_group_id": "group:synthetic-e"
+  },
+  {
+    "schema_version": "1.0.0",
+    "recording_id": "rec:synthetic-f",
+    "title": "Synthetic F",
+    "artists": [
+      "Synthetic artist F"
+    ],
+    "album": "Synthetic fixtures",
+    "duration_seconds": 180,
+    "available": true,
+    "genres": [],
+    "provider_ids": {},
+    "embedding": {
+      "space_id": "synthetic:v1",
+      "dimensions": 3,
+      "values": [
+        0,
+        0.01,
+        1
+      ]
+    },
+    "features": {},
+    "analysis_provenance": {
+      "fixture": "generated vectors, not measured audio"
+    },
+    "recording_group_id": "group:synthetic-e"
+  },
+  {
+    "schema_version": "1.0.0",
+    "recording_id": "rec:synthetic-g",
+    "title": "Synthetic G",
+    "artists": [
+      "Synthetic artist G"
+    ],
+    "album": "Synthetic fixtures",
+    "duration_seconds": 180,
+    "available": false,
+    "genres": [],
+    "provider_ids": {},
+    "embedding": {
+      "space_id": "synthetic:v1",
+      "dimensions": 3,
+      "values": [
+        1,
+        0.01,
+        0
+      ]
+    },
+    "features": {},
+    "analysis_provenance": {
+      "fixture": "generated vectors, not measured audio"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "recording_id": "rec:synthetic-h",
+    "title": "Synthetic H",
+    "artists": [
+      "Synthetic artist H"
+    ],
+    "album": "Synthetic fixtures",
+    "duration_seconds": 180,
+    "available": null,
+    "genres": [],
+    "provider_ids": {},
+    "embedding": {
+      "space_id": "synthetic:v1",
+      "dimensions": 3,
+      "values": [
+        1,
+        0.02,
+        0
+      ]
+    },
+    "features": {},
+    "analysis_provenance": {
+      "fixture": "generated vectors, not measured audio"
+    }
+  }
+]

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "music-search"
+version = "0.1.0"
+description = "Version-aware audio-vector similarity search"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{name = "Resonance Commons contributors"}]
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.scripts]
+music-search = "music_search.cli:main"
+
+[project.urls]
+Repository = "https://github.com/resonance-commons/music-search"
+Issues = "https://github.com/resonance-commons/music-search/issues"
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "ruff==0.14.10"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/music_search"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

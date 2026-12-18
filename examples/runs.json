@@ -1,0 +1,17 @@
+[
+  {
+    "user_id": "synthetic-user",
+    "ranked_recording_ids": [
+      "rec:synthetic-c",
+      "rec:synthetic-d"
+    ],
+    "relevant_recording_ids": [
+      "rec:synthetic-d"
+    ],
+    "training_recording_ids": [
+      "rec:synthetic-a",
+      "rec:synthetic-b",
+      "rec:synthetic-e"
+    ]
+  }
+]
