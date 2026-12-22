@@ -9,6 +9,11 @@ jobs:
   checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -22,3 +27,8 @@ jobs:
       - run: uv run --locked ruff format --check .
       - run: uv run --locked pytest -q
       - run: uv build --wheel
+      - name: Test built wheel with lower dependency series
+        run: >-
+          uv run --no-project --python 3.12 --with dist/*.whl
+          --with numpy==1.26.4 --with faiss-cpu==1.13.0 --with pytest==8.4.2
+          python -m pytest -q
